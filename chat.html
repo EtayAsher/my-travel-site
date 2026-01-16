@@ -1,212 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Travel Planner</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use the LinkVoyage generator to build hotel, flight, and activity booking links with your destination and dates.">
+  <meta property="og:title" content="LinkVoyage Generator">
+  <meta property="og:description" content="Generate booking links instantly from one form.">
+  <meta property="og:image" content="https://etayasher.github.io/my-travel-site/preview-image.jpg">
+  <meta property="og:url" content="https://etayasher.github.io/my-travel-site/chat.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="earth-icon.png.png" type="image/png">
+  <title>LinkVoyage — Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #2563eb;
+      --teal: #14b8a6;
+      --slate: #475569;
+      --mist: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+    }
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
     }
     body {
-      background: linear-gradient(135deg, #e8f0ff, #ffffff);
-      padding: 30px;
-      color: #333;
+      font-family: 'Inter', sans-serif;
+      background: var(--mist);
+      color: var(--navy);
+      line-height: 1.6;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
     }
     .container {
-      max-width: 900px;
+      width: min(1000px, 92vw);
+      margin: 0 auto;
+    }
+    .site-header {
       background: white;
-      margin: auto;
-      padding: 40px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-bottom: 1px solid var(--border);
     }
-    h1, h2 {
-      color: #2451B7;
-      margin-bottom: 20px;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    .form-section label {
-      font-weight: bold;
-      margin-top: 15px;
-      display: block;
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    input, select {
-      width: 100%;
-      padding: 10px;
-      margin-top: 8px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-    }
-    button {
-      background: #2451B7;
+    .brand-badge {
+      background: var(--navy);
       color: white;
-      padding: 12px 20px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--navy);
+    }
+    .cta-btn {
+      background: var(--blue);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
       border: none;
-      border-radius: 10px;
-      font-weight: bold;
       cursor: pointer;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
     }
-    .bot-step {
-      margin-bottom: 30px;
+    main {
+      padding: 60px 0 80px;
     }
-    .bot-buttons button {
-      background: #f0f4ff;
-      color: #2451B7;
-      padding: 10px 16px;
-      border: 2px solid #2451B7;
-      border-radius: 8px;
-      margin: 5px;
-      cursor: pointer;
+    .page-title {
+      font-size: clamp(2rem, 3vw + 1rem, 2.8rem);
+      margin-bottom: 12px;
     }
-    .deals a {
+    .page-subtitle {
+      color: var(--slate);
+      margin-bottom: 32px;
+    }
+    .generator {
+      background: white;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 8px;
       display: block;
-      background: #f9fafe;
-      padding: 16px;
-      margin-top: 15px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: #2451B7;
-      font-weight: bold;
     }
-    .faq p {
-      margin: 10px 0;
+    input,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      background: #f8fafc;
+    }
+    input:focus,
+    select:focus,
+    button:focus,
+    a:focus {
+      outline: 3px solid rgba(37, 99, 235, 0.25);
+      outline-offset: 2px;
+    }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .form-note {
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+    .results {
+      margin-top: 32px;
+      display: none;
+    }
+    .results.active {
+      display: block;
+    }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .result-card {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+    .result-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      font-weight: 600;
+    }
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .copy-btn {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .open-btn {
+      background: var(--navy);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status {
+      font-size: 0.9rem;
+      color: var(--teal);
+    }
+    footer {
+      padding: 40px 0 60px;
+      color: var(--slate);
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-<div class="container">
-  <h1>🧭 Smart Travel Assistant</h1>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">LV</span>
+        LinkVoyage
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="#generator">Generator</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </nav>
+      <a class="cta-btn" href="#generator">Generate My Links</a>
+    </div>
+  </header>
 
-  <div id="chatBot" class="bot-section">
-    <h2>Let's Plan Your Trip</h2>
-    <div id="botStep" class="bot-step"></div>
-    <div class="bot-buttons" id="botButtons"></div>
-  </div>
+  <main>
+    <div class="container">
+      <h1 class="page-title">Generator workspace</h1>
+      <p class="page-subtitle">Use this dedicated page when you want to focus purely on building travel booking links.</p>
 
-  <div id="marketingText" style="display:none;margin:20px 0;font-weight:bold;color:#2451B7">
-    Thank you! Our smart system is preparing your results. Fill in the form below 👇
-  </div>
+      <section class="generator" id="generator">
+        <form id="linkForm">
+          <div>
+            <label for="destination">Destination city</label>
+            <input id="destination" name="destination" type="text" placeholder="e.g. Vancouver" required>
+          </div>
+          <div>
+            <label for="departure">Departure date</label>
+            <input id="departure" name="departure" type="date" required>
+          </div>
+          <div>
+            <label for="return">Return date</label>
+            <input id="return" name="return" type="date" required>
+          </div>
+          <div>
+            <label for="budget">Budget (USD)</label>
+            <input id="budget" name="budget" type="number" min="0" placeholder="e.g. 1500">
+          </div>
+          <div>
+            <label for="hotel">Hotel type</label>
+            <select id="hotel" name="hotel">
+              <option>Luxury</option>
+              <option>Mid-range</option>
+              <option>Budget</option>
+              <option>Apartment</option>
+              <option>Family-friendly</option>
+            </select>
+          </div>
+          <div>
+            <label for="flight">Flight preference</label>
+            <select id="flight" name="flight">
+              <option>Direct only</option>
+              <option>1 stop max</option>
+              <option>Any</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button class="cta-btn" type="submit">Generate My Links</button>
+            <span class="form-note">Links include your dates and destination. No booking data is collected.</span>
+            <span class="status" id="formStatus" role="status" aria-live="polite"></span>
+          </div>
+        </form>
 
-  <div class="form-section">
-    <h2>Travel Form</h2>
-    <form id="travelForm">
-      <label>Destination City</label>
-      <input type="text" id="city" list="cityList" placeholder="e.g. London" required>
-      <datalist id="cityList">
-        <option value="London">
-        <option value="New York">
-        <option value="Paris">
-        <option value="Tokyo">
-        <option value="Rome">
-        <option value="Bangkok">
-        <option value="Dubai">
-        <option value="Barcelona">
-        <option value="Singapore">
-        <option value="Los Angeles">
-        <option value="Berlin">
-        <option value="Amsterdam">
-        <option value="Vienna">
-        <option value="Sydney">
-        <option value="Lisbon">
-      </datalist>
+        <div class="results" id="results" aria-live="polite">
+          <h3>Results</h3>
+          <p class="page-subtitle" id="resultsSummary"></p>
+          <div class="results-grid">
+            <div class="result-card">
+              <span class="result-tag">Hotels</span>
+              <h4>Booking.com</h4>
+              <p id="hotelCopy">Hotel options in your chosen destination.</p>
+              <div class="result-actions">
+                <button class="copy-btn" type="button" data-copy="hotel">Copy link</button>
+                <a class="open-btn" id="hotelOpen" href="#" target="_blank" rel="noopener">Open</a>
+              </div>
+              <span class="status" id="hotelStatus"></span>
+            </div>
+            <div class="result-card">
+              <span class="result-tag">Flights</span>
+              <h4>Skyscanner</h4>
+              <p id="flightCopy">Flight search results for your dates.</p>
+              <div class="result-actions">
+                <button class="copy-btn" type="button" data-copy="flight">Copy link</button>
+                <a class="open-btn" id="flightOpen" href="#" target="_blank" rel="noopener">Open</a>
+              </div>
+              <span class="status" id="flightStatus"></span>
+            </div>
+            <div class="result-card">
+              <span class="result-tag">Activities</span>
+              <h4>Activity Finder (Placeholder)</h4>
+              <p id="activityCopy">Optional: link to activity searches (not fully integrated yet).</p>
+              <div class="result-actions">
+                <button class="copy-btn" type="button" data-copy="activity">Copy link</button>
+                <a class="open-btn" id="activityOpen" href="#" target="_blank" rel="noopener">Open</a>
+              </div>
+              <span class="status" id="activityStatus"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 
-      <label>Departure Date</label>
-      <input type="date" id="departure" required>
+  <footer>
+    <div class="container">
+      <strong>LinkVoyage</strong>
+      <p>Travel Booking Link Generator MVP.</p>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Affiliate Disclaimer</a>
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </footer>
 
-      <label>Return Date</label>
-      <input type="date" id="return" required>
+  <script defer>
+    const form = document.getElementById('linkForm');
+    const results = document.getElementById('results');
+    const resultsSummary = document.getElementById('resultsSummary');
+    const formStatus = document.getElementById('formStatus');
 
-      <label>Budget (USD)</label>
-      <input type="number" id="budget" placeholder="e.g. 1500">
+    const hotelOpen = document.getElementById('hotelOpen');
+    const flightOpen = document.getElementById('flightOpen');
+    const activityOpen = document.getElementById('activityOpen');
 
-      <label>Hotel Type</label>
-      <select id="hotel">
-        <option>Luxury</option>
-        <option>Budget</option>
-        <option>Apartment</option>
-        <option>Family Friendly</option>
-      </select>
+    const hotelCopy = document.getElementById('hotelCopy');
+    const flightCopy = document.getElementById('flightCopy');
+    const activityCopy = document.getElementById('activityCopy');
 
-      <label>Flight Preference</label>
-      <select id="flight">
-        <option>Direct Only</option>
-        <option>1 Stop Max</option>
-        <option>Any</option>
-      </select>
+    const statusMap = {
+      hotel: document.getElementById('hotelStatus'),
+      flight: document.getElementById('flightStatus'),
+      activity: document.getElementById('activityStatus')
+    };
 
-      <button type="submit">Show Me My Deals</button>
-    </form>
-  </div>
+    const copyButtons = document.querySelectorAll('[data-copy]');
 
-  <div id="results" class="deals" style="display:none;">
-    <h2>Top Travel Deals ✈️</h2>
-    <a id="bookingLink" target="_blank"></a>
-    <a id="expediaLink" target="_blank"></a>
-    <a id="skyLink" target="_blank"></a>
-  </div>
+    function formatDateRange(checkin, checkout) {
+      const options = { month: 'short', day: 'numeric', year: 'numeric' };
+      const start = new Date(checkin);
+      const end = new Date(checkout);
+      return `${start.toLocaleDateString(undefined, options)} – ${end.toLocaleDateString(undefined, options)}`;
+    }
 
-  <div class="faq">
-    <h2>Frequently Asked Questions</h2>
-    <p><strong>Q:</strong> Are these links real-time?<br><strong>A:</strong> Yes! Generated on the spot.</p>
-    <p><strong>Q:</strong> Can I update my details later?<br><strong>A:</strong> Sure, come back anytime.</p>
-    <p><strong>Q:</strong> Does it work for families?<br><strong>A:</strong> Absolutely, our system adapts.</p>
-    <p><strong>Q:</strong> What if I change cities?<br><strong>A:</strong> Just enter a new one and resubmit.</p>
-    <p><strong>Q:</strong> Do I pay through this form?<br><strong>A:</strong> No. You’ll book directly with trusted providers.</p>
-    <p><strong>Q:</strong> Can I see deals in my currency?<br><strong>A:</strong> Yes, booking sites usually detect it automatically.</p>
-  </div>
-</div>
+    function calculateNights(checkin, checkout) {
+      const start = new Date(checkin);
+      const end = new Date(checkout);
+      const diff = (end - start) / (1000 * 60 * 60 * 24);
+      return Math.round(diff);
+    }
 
-<script>
-const botFlow = [
-  { q: "Who are you traveling with?", a: ["Solo", "Couple", "Family", "Friends"] },
-  { q: "What kind of vacation?", a: ["Adventure", "Relaxation", "Romantic", "City Tour"] },
-  { q: "Preferred stay type?", a: ["Hotel", "Apartment", "Resort", "Hostel"] }
-];
-let botIndex = 0;
+    function setStatus(type, message) {
+      statusMap[type].textContent = message;
+      setTimeout(() => {
+        statusMap[type].textContent = '';
+      }, 2500);
+    }
 
-function displayBotStep() {
-  document.getElementById("botStep").innerText = botFlow[botIndex].q;
-  document.getElementById("botButtons").innerHTML = botFlow[botIndex].a.map(
-    option => `<button onclick="nextBotStep()">${option}</button>`
-  ).join("");
-}
+    copyButtons.forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = button.getAttribute('data-copy');
+        const link = button.dataset.link;
+        if (!link) return;
+        try {
+          await navigator.clipboard.writeText(link);
+          setStatus(target, 'Link copied!');
+        } catch (error) {
+          setStatus(target, 'Copy failed. Please copy manually.');
+        }
+      });
+    });
 
-function nextBotStep() {
-  botIndex++;
-  if (botIndex < botFlow.length) {
-    displayBotStep();
-  } else {
-    document.getElementById("chatBot").style.display = "none";
-    document.getElementById("marketingText").style.display = "block";
-  }
-}
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const destination = document.getElementById('destination').value.trim();
+      const departure = document.getElementById('departure').value;
+      const returnDate = document.getElementById('return').value;
 
-displayBotStep();
+      if (!destination || !departure || !returnDate) {
+        formStatus.textContent = 'Please complete all required fields.';
+        return;
+      }
 
-document.getElementById("travelForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const city = encodeURIComponent(document.getElementById("city").value);
-  const checkin = document.getElementById("departure").value;
-  const checkout = document.getElementById("return").value;
+      const nights = calculateNights(departure, returnDate);
+      if (Number.isNaN(nights) || nights <= 0) {
+        formStatus.textContent = 'Return date must be after departure date.';
+        return;
+      }
 
-  document.getElementById("bookingLink").innerHTML = `🏨 Booking.com → Best hotels in ${city}`;
-  document.getElementById("bookingLink").href = `https://www.booking.com/searchresults.html?ss=${city}&checkin=${checkin}&checkout=${checkout}`;
+      const encodedDestination = encodeURIComponent(destination);
+      const dateRange = formatDateRange(departure, returnDate);
 
-  document.getElementById("expediaLink").innerHTML = `🛌 Expedia → Stay options in ${city}`;
-  document.getElementById("expediaLink").href = `https://www.expedia.com/Hotel-Search?destination=${city}&startDate=${checkin}&endDate=${checkout}`;
+      const hotelUrl = `https://www.booking.com/searchresults.html?ss=${encodedDestination}&checkin=${departure}&checkout=${returnDate}&group_adults=2&no_rooms=1&group_children=0`;
+      const flightUrl = `https://www.skyscanner.com/transport/flights/?query=${encodedDestination}&departure-date=${departure}&return-date=${returnDate}`;
+      const activityUrl = `https://www.getyourguide.com/s/?q=${encodedDestination}&date_from=${departure}&date_to=${returnDate}`;
 
-  document.getElementById("skyLink").innerHTML = `✈️ Skyscanner → Find flights to ${city}`;
-  document.getElementById("skyLink").href = `https://www.skyscanner.com/transport/flights/?query=${city}+${checkin}`;
+      hotelOpen.href = hotelUrl;
+      flightOpen.href = flightUrl;
+      activityOpen.href = activityUrl;
 
-  document.getElementById("results").style.display = "block";
-  document.getElementById("results").scrollIntoView({ behavior: 'smooth' });
-});
-</script>
+      document.querySelector('[data-copy="hotel"]').dataset.link = hotelUrl;
+      document.querySelector('[data-copy="flight"]').dataset.link = flightUrl;
+      document.querySelector('[data-copy="activity"]').dataset.link = activityUrl;
+
+      hotelCopy.textContent = `Hotels in ${destination} for ${nights} nights (${dateRange}).`;
+      flightCopy.textContent = `Flights to ${destination} for ${dateRange} (origin city selected on Skyscanner).`;
+      activityCopy.textContent = `Activities search placeholder for ${destination} (${dateRange}).`;
+
+      resultsSummary.textContent = `Generated links for ${destination} · ${nights} nights · ${dateRange}.`;
+      results.classList.add('active');
+      formStatus.textContent = 'Links generated.';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
 </body>
 </html>
-

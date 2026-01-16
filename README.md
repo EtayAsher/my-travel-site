@@ -286,11 +286,19 @@
 
     </section>
 
+    <section class="changelog" style="max-width: 900px;margin: 0 auto 4rem;padding: 0 2rem;">
+      <h2 style="margin-bottom: 1rem;">Changelog</h2>
+      <ul style="padding-left: 1.5rem;">
+        <li>Repositioned the product as a premium travel booking link generator with consistent branding.</li>
+        <li>Added a real generator experience with results cards, copy buttons, and honest messaging.</li>
+        <li>Introduced legal documentation (privacy and affiliate disclaimer) to make the MVP buyer-ready.</li>
+      </ul>
+    </section>
+
     <footer>
       <p>© 2025 Travel AI | Powered by curiosity and algorithms.</p>
     </footer>
   </body>
 </html>
-
 
 
