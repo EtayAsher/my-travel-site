@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://etayasher.github.io/my-travel-site/sitemap.xml
