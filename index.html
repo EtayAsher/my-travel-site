@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Instant Travel Booking Link Generator. Enter a destination and dates to get a Booking.com search link in seconds.">
-  <meta property="og:title" content="Instant Travel Booking Link Generator">
-  <meta property="og:description" content="Enter a destination + dates. Get a Booking.com link in seconds.">
+  <meta name="description" content="LinkVoyage is an instant travel booking link generator. Enter destination + dates and get a Booking.com link in seconds.">
+  <meta property="og:title" content="LinkVoyage — Instant Travel Booking Link Generator">
+  <meta property="og:description" content="Enter destination + dates. Get a Booking.com link in seconds.">
   <meta property="og:image" content="https://etayasher.github.io/my-travel-site/earth-icon.png.png">
   <meta property="og:url" content="https://etayasher.github.io/my-travel-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LinkVoyage">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Instant Travel Booking Link Generator">
-  <meta name="twitter:description" content="Enter a destination + dates. Get a Booking.com link in seconds.">
+  <meta name="twitter:title" content="LinkVoyage — Instant Travel Booking Link Generator">
+  <meta name="twitter:description" content="Enter destination + dates. Get a Booking.com link in seconds.">
+  <meta name="twitter:image" content="https://etayasher.github.io/my-travel-site/earth-icon.png.png">
   <meta name="theme-color" content="#0b1120">
   <link rel="icon" href="earth-icon.png.png" type="image/png">
-  <title>Instant Travel Booking Link Generator</title>
+  <title>LinkVoyage — Instant Travel Booking Link Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,6 +31,11 @@
       --card: #ffffff;
       --border: #e2e8f0;
       --shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      --shadow-soft: 0 14px 30px rgba(15, 23, 42, 0.08);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --space-section: 72px;
     }
     * {
       box-sizing: border-box;
@@ -39,7 +47,7 @@
     }
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--mist);
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
       color: var(--navy);
       line-height: 1.6;
     }
@@ -107,6 +115,10 @@
       box-shadow: 0 18px 30px rgba(37, 99, 235, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .cta-btn.is-loading {
+      opacity: 0.8;
+      pointer-events: none;
+    }
     .cta-btn:hover,
     .cta-btn:focus {
       transform: translateY(-2px);
@@ -145,7 +157,7 @@
     }
     .hero-card {
       background: var(--card);
-      border-radius: 28px;
+      border-radius: var(--radius-xl);
       padding: 28px;
       box-shadow: var(--shadow);
       border: 1px solid rgba(226, 232, 240, 0.6);
@@ -170,7 +182,7 @@
       font-weight: 500;
     }
     section {
-      padding: 70px 0;
+      padding: var(--space-section) 0;
     }
     .section-title {
       font-size: 2rem;
@@ -188,10 +200,10 @@
     }
     .card {
       background: var(--card);
-      border-radius: 22px;
+      border-radius: var(--radius-lg);
       padding: 24px;
       border: 1px solid var(--border);
-      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-soft);
     }
     .card h3 {
       margin-bottom: 10px;
@@ -202,7 +214,7 @@
     }
     .generator-wrapper {
       background: white;
-      border-radius: 28px;
+      border-radius: var(--radius-xl);
       border: 1px solid var(--border);
       padding: 34px;
       box-shadow: var(--shadow);
@@ -221,11 +233,24 @@
     select {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: #f8fafc;
       font-size: 0.95rem;
       color: var(--navy);
+    }
+    .helper-text {
+      color: var(--slate);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+    .form-helper {
+      grid-column: 1 / -1;
+    }
+    .field-error {
+      color: #b91c1c;
+      font-size: 0.85rem;
+      margin-top: 6px;
     }
     input:focus,
     select:focus,
@@ -250,6 +275,21 @@
       font-size: 0.9rem;
       color: #0f766e;
     }
+    .status.pending {
+      color: #b45309;
+    }
+    .status.toast {
+      background: #ecfdf3;
+      color: #0f766e;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status.toast:empty {
+      display: none;
+    }
     .status.error {
       color: #b91c1c;
     }
@@ -267,12 +307,18 @@
       margin-top: 24px;
     }
     .result-card {
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--border);
       background: #f8fafc;
       padding: 22px;
       display: grid;
       gap: 12px;
+    }
+    .result-meta {
+      display: grid;
+      gap: 6px;
+      color: var(--slate);
+      font-size: 0.92rem;
     }
     .result-tag {
       font-size: 0.75rem;
@@ -319,7 +365,7 @@
     .built-item {
       background: white;
       padding: 22px;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       border: 1px solid var(--border);
     }
     .faq {
@@ -328,7 +374,7 @@
     }
     details {
       background: white;
-      border-radius: 16px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
       padding: 16px 20px;
     }
@@ -411,15 +457,15 @@
       <div class="container hero-grid">
         <div>
           <h1>Instant Travel Booking Link Generator</h1>
-          <p>Enter a destination + dates. Get a Booking.com link in seconds. Built for fast sharing, clean UX, and premium-looking results.</p>
+          <p>Enter destination + dates. Get a Booking.com link in seconds.</p>
           <div class="hero-actions">
             <a class="cta-btn" href="#generator">Generate My Links</a>
             <a class="secondary-btn" href="#how-it-works">How it works</a>
           </div>
         </div>
         <div class="hero-card">
-          <span>Premium output preview</span>
-          <p>Generate a polished Booking.com search link with exact check-in and check-out dates.</p>
+          <span>Instant output preview</span>
+          <p>Generate a Booking.com search link with exact check-in and check-out dates.</p>
           <div class="pill-list">
             <span class="pill">Destination + dates</span>
             <span class="pill">Exact nights</span>
@@ -463,12 +509,14 @@
             </div>
             <div>
               <label for="checkin">Check-in</label>
-              <input id="checkin" name="checkin" type="date" required>
+              <input id="checkin" name="checkin" type="date" required aria-describedby="dateHelper">
             </div>
             <div>
               <label for="checkout">Check-out</label>
-              <input id="checkout" name="checkout" type="date" required>
+              <input id="checkout" name="checkout" type="date" required aria-describedby="dateHelper dateError">
+              <span class="field-error" id="dateError" role="alert"></span>
             </div>
+            <div class="helper-text form-helper" id="dateHelper">Dates are used to generate your Booking.com search.</div>
             <div>
               <label for="adults">Adults</label>
               <input id="adults" name="adults" type="number" min="1" value="2" required>
@@ -487,17 +535,17 @@
               </select>
             </div>
             <div>
-              <label for="style">Trip style</label>
-              <select id="style" name="style">
-                <option value="">Any style</option>
-                <option value="city">City break</option>
-                <option value="beach">Beach</option>
-                <option value="family">Family</option>
-                <option value="work">Work trip</option>
+              <label for="hotelType">Hotel type</label>
+              <select id="hotelType" name="hotelType">
+                <option value="">Any hotel type</option>
+                <option value="boutique">Boutique</option>
+                <option value="business">Business</option>
+                <option value="family">Family-friendly</option>
+                <option value="resort">Resort</option>
               </select>
             </div>
             <div class="form-actions">
-              <button class="cta-btn" type="submit">Generate Links</button>
+              <button class="cta-btn" type="submit" id="generateBtn">Generate Links</button>
               <span class="form-note">Links include destination and dates. This site does not store your data.</span>
               <span class="status" id="formStatus" role="status" aria-live="polite"></span>
             </div>
@@ -510,12 +558,16 @@
               <article class="result-card">
                 <span class="result-tag">Hotels</span>
                 <h4>Booking.com</h4>
-                <p id="bookingCopy">Open a Booking.com search with your destination and exact dates.</p>
+                <div class="result-meta" id="bookingCopy">
+                  <div>Destination: —</div>
+                  <div>Date range: —</div>
+                  <div>Nights: —</div>
+                </div>
                 <div class="result-actions">
                   <a class="open-btn" id="bookingOpen" href="#" target="_blank" rel="noopener">Open on Booking</a>
                   <button class="copy-btn" type="button" id="bookingCopyBtn">Copy link</button>
                 </div>
-                <span class="status" id="bookingStatus"></span>
+                <span class="status toast" id="bookingStatus" aria-live="polite"></span>
               </article>
               <article class="result-card">
                 <span class="result-tag">Flights</span>
@@ -545,8 +597,8 @@
         <p class="section-subtitle">Three steps to a ready-to-share Booking.com link.</p>
         <div class="card-grid">
           <div class="card">
-            <h3>1. Fill details</h3>
-            <p>Enter destination, dates, and traveler counts in a simple form.</p>
+            <h3>1. Enter details</h3>
+            <p>Add your destination, check-in, check-out, and traveler counts.</p>
           </div>
           <div class="card">
             <h3>2. Generate links</h3>
@@ -554,7 +606,7 @@
           </div>
           <div class="card">
             <h3>3. Book on Booking.com</h3>
-            <p>Open the link or copy it into campaigns or pages.</p>
+            <p>Open the link or copy it into campaigns, pages, or emails.</p>
           </div>
         </div>
       </div>
@@ -569,20 +621,28 @@
             <p>No. It opens Booking.com searches with your destination and dates so you can book there.</p>
           </details>
           <details>
-            <summary>How do links work?</summary>
-            <p>We include your destination, check-in, and check-out dates in the Booking.com search parameters.</p>
+            <summary>Are these real-time prices?</summary>
+            <p>No. We generate links only. Prices and availability are shown on Booking.com after you open the link.</p>
           </details>
           <details>
-            <summary>Is it free?</summary>
-            <p>Yes. The generator is free to use.</p>
+            <summary>How are links generated?</summary>
+            <p>We include your destination, check-in, check-out, adults, and rooms in the Booking.com search parameters.</p>
+          </details>
+          <details>
+            <summary>Can I customize it?</summary>
+            <p>Yes. You can update the Booking.com URL parameters or add tracking IDs in the code.</p>
           </details>
           <details>
             <summary>Affiliate disclosure</summary>
             <p>Some outbound links may be affiliate links. See the affiliate disclosure for details.</p>
           </details>
           <details>
-            <summary>Can I customize the link?</summary>
-            <p>Yes. Copy the link and add your own tracking or affiliate parameters.</p>
+            <summary>Privacy and data collection</summary>
+            <p>We do not store the destination or dates you enter. Everything runs in your browser.</p>
+          </details>
+          <details>
+            <summary>Does it work on mobile?</summary>
+            <p>Yes. The generator is mobile-first and designed for easy tap targets.</p>
           </details>
         </div>
       </div>
@@ -638,11 +698,16 @@
     const results = document.getElementById('results');
     const resultsSummary = document.getElementById('resultsSummary');
     const formStatus = document.getElementById('formStatus');
+    const dateError = document.getElementById('dateError');
+    const generateBtn = document.getElementById('generateBtn');
 
     const bookingOpen = document.getElementById('bookingOpen');
     const bookingCopy = document.getElementById('bookingCopy');
     const bookingCopyBtn = document.getElementById('bookingCopyBtn');
     const bookingStatus = document.getElementById('bookingStatus');
+    const faqItems = document.querySelectorAll('.faq details');
+    const formInputs = form.querySelectorAll('input, select');
+
 
     function formatDateRange(checkin, checkout) {
       const options = { month: 'short', day: 'numeric', year: 'numeric' };
@@ -658,16 +723,26 @@
       return Math.round(diff);
     }
 
-    function setStatus(message, isError = false) {
+    function setStatus(message, { type = 'success' } = {}) {
       formStatus.textContent = message;
-      formStatus.classList.toggle('error', isError);
+      formStatus.classList.remove('error', 'pending');
+      if (type === 'error') {
+        formStatus.classList.add('error');
+      }
+      if (type === 'pending') {
+        formStatus.classList.add('pending');
+      }
+    }
+
+    function setDateError(message) {
+      dateError.textContent = message;
     }
 
     async function copyLink(link) {
       if (!link) return;
       try {
         await navigator.clipboard.writeText(link);
-        bookingStatus.textContent = 'Link copied!';
+        bookingStatus.textContent = 'Copied!';
       } catch (error) {
         bookingStatus.textContent = 'Copy failed. Please copy manually.';
       }
@@ -680,8 +755,29 @@
       copyLink(bookingCopyBtn.dataset.link);
     });
 
+    formInputs.forEach((input) => {
+      input.addEventListener('input', () => {
+        if (results.classList.contains('active')) {
+          setStatus('Changes detected. Regenerate to update results.', { type: 'pending' });
+        }
+      });
+    });
+
+    faqItems.forEach((details) => {
+      const summary = details.querySelector('summary');
+      if (summary) {
+        summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+      }
+      details.addEventListener('toggle', () => {
+        if (summary) {
+          summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+        }
+      });
+    });
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      setDateError('');
       const destination = document.getElementById('destination').value.trim();
       const checkin = document.getElementById('checkin').value;
       const checkout = document.getElementById('checkout').value;
@@ -689,29 +785,49 @@
       const rooms = Number(document.getElementById('rooms').value || 1);
 
       if (!destination || !checkin || !checkout) {
-        setStatus('Please complete all required fields.', true);
+        setStatus('Please complete all required fields.', { type: 'error' });
         return;
       }
 
       const nights = calculateNights(checkin, checkout);
       if (Number.isNaN(nights) || nights <= 0) {
-        setStatus('Check-out must be after check-in.', true);
+        setDateError('Check-out must be after check-in.');
+        setStatus('Check-out must be after check-in.', { type: 'error' });
         return;
       }
+      setDateError('');
 
-      const encodedDestination = encodeURIComponent(destination);
-      const dateRange = formatDateRange(checkin, checkout);
+      generateBtn.classList.add('is-loading');
+      generateBtn.textContent = 'Generating links...';
+      setStatus('Generating links...', { type: 'pending' });
 
-      const bookingUrl = `https://www.booking.com/searchresults.html?ss=${encodedDestination}&checkin=${checkin}&checkout=${checkout}&group_adults=${adults}&no_rooms=${rooms}&group_children=0`;
+      setTimeout(() => {
+        const encodedDestination = encodeURIComponent(destination);
+        const dateRange = formatDateRange(checkin, checkout);
 
-      bookingOpen.href = bookingUrl;
-      bookingCopyBtn.dataset.link = bookingUrl;
-      bookingCopy.textContent = `${destination} · ${nights} nights · ${dateRange}`;
+        const bookingUrl = `https://www.booking.com/searchresults.html?ss=${encodedDestination}&checkin=${checkin}&checkout=${checkout}&group_adults=${adults}&no_rooms=${rooms}&group_children=0`;
 
-      resultsSummary.textContent = `Booking.com link generated for ${destination} · ${nights} nights · ${dateRange}.`;
-      results.classList.add('active');
-      setStatus('Link generated.');
-      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        bookingOpen.href = bookingUrl;
+        bookingCopyBtn.dataset.link = bookingUrl;
+        bookingCopy.innerHTML = '';
+        const metaItems = [
+          `Destination: ${destination}`,
+          `Date range: ${dateRange}`,
+          `Nights: ${nights}`
+        ];
+        metaItems.forEach((item) => {
+          const line = document.createElement('div');
+          line.textContent = item;
+          bookingCopy.appendChild(line);
+        });
+
+        resultsSummary.textContent = `Booking.com link generated for ${destination} · ${nights} nights · ${dateRange}.`;
+        results.classList.add('active');
+        setStatus('Link generated.');
+        generateBtn.classList.remove('is-loading');
+        generateBtn.textContent = 'Generate Links';
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 650);
     });
   </script>
 </body>
